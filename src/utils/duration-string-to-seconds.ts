@@ -22,7 +22,8 @@ const durationStringToSeconds = (str: string): number => {
     return Number.NaN;
   }
 
-  const milliseconds = parse(normalized);
+  // Parse-duration 2 geeft null bij onbekende invoer (1.x gaf undefined of NaN).
+  const milliseconds = parse(normalized) ?? Number.NaN;
   return Number.isFinite(milliseconds) ? milliseconds / 1000 : Number.NaN;
 };
 
